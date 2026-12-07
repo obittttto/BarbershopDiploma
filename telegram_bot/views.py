@@ -1,5 +1,8 @@
 
 import hmac
+import logging
+
+logger = logging.getLogger(__name__)
 
 from asgiref.sync import sync_to_async
 from django.conf import settings
@@ -145,7 +148,14 @@ async def telegram_webhook(request):
             status=500,
         )
 
-    return await process_telegram_update(request)
+    try:
+        return await process_telegram_update(request)
+    except Exception:
+        logger.exception("Telegram webhook processing failed")
+        return JsonResponse(
+            {"error": "Telegram processing failed"},
+            status=500,
+        )
 
 
 
