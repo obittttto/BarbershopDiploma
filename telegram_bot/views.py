@@ -1,4 +1,4 @@
-
+import json
 import hmac
 import logging
 
@@ -113,10 +113,9 @@ async def process_telegram_update(request):
 
     try:
         update = Update.de_json(
-            request.body.decode("utf-8"),
+            json.loads(request.body.decode("utf-8")),
             application.bot,
         )
-
         await application.process_update(update)
 
     finally:
