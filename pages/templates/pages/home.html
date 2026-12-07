@@ -1,4 +1,3 @@
-
 {% extends "pages/base.html" %}
 
 {% block title %}
@@ -18,9 +17,15 @@
             Современный барбершоп в Минске
         </p>
 
+
         <a href="#services" class="btn btn-dark btn-lg mt-3">
             Наши услуги
         </a>
+
+        <a href="{% url 'booking:create' %}" class="btn btn-warning btn-lg mt-3 ms-2">
+            Записаться онлайн
+        </a>
+
     </div>
 </section>
 
