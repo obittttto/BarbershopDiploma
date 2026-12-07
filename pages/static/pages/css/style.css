@@ -1,0 +1,143 @@
+
+/* Навигация */
+.navbar .nav-link-custom {
+    color: #e5e7eb;
+    text-decoration: none;
+    padding: 8px 12px;;
+    border-radius: 9px;
+    font-size: 15px;
+    font-weight: 500;
+    transition: all 0.2s ease;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    min-height: 40px;
+}
+
+.navbar .nav-link-custom:hover {
+    background: #343a40;
+    color: #ffffff;
+}
+
+/* Акцентная кнопка */
+.navbar .nav-link-accent {
+    background: #c8a96b;
+    color: #171717;
+}
+
+.navbar .nav-link-accent:hover {
+    background: #dfc184;
+    color: #171717;
+}
+
+.navbar button.nav-link-custom {
+    border: none;
+    background: transparent;
+    cursor: pointer;
+}
+
+.navbar .navbar-user {
+    color: #c8a96b;
+    cursor: default;
+    font-size: 14px;
+    margin-left: 8px;
+    white-space: nowrap;
+}
+
+.navbar .navbar-user:hover {
+    background: transparent;
+}
+
+.navbar .nav-link-custom {
+    transition: background-color 0.25s ease,
+                color 0.25s ease,
+                transform 0.2s ease;
+}
+
+.navbar .nav-link-custom:hover {
+    transform: translateY(-1px);
+}
+
+/* Главный приветственный блок */
+.hero-section {
+    background: linear-gradient(135deg, #1c1c1c, #303030);
+    color: #ffffff;
+    padding: 75px 20px;
+    text-align: center;
+}
+
+.hero-section h1 {
+    font-size: clamp(2rem, 4vw, 3.2rem);
+    letter-spacing: 0.5px;
+    line-height: 1.2;
+}
+
+.hero-section p {
+    color: #c5c5c5;
+    font-size: 1.3rem;
+}
+
+.hero-section .btn {
+    background: #c8a96b;
+    border: none;
+    color: #171717;
+    font-weight: 600;
+    padding: 14px 32px;
+    border-radius: 10px;
+    transition: all 0.25s ease;
+}
+
+.hero-section .btn:hover {
+    background: #dfc184;
+    transform: translateY(-2px);
+}
+
+/* Каталог услуг */
+.services-section {
+    background: #f5f5f5;
+}
+
+.services-section h2 {
+    color: #1c1c1c;
+    font-size: 2.5rem;
+}
+
+.services-section h3 {
+    color: #b08d4f;
+    font-weight: 600;
+}
+
+/* Карточка услуги */
+.service-card {
+    background: #ffffff;
+    border: 1px solid #e8e8e8;
+    border-radius: 16px;
+    padding: 10px;
+    box-shadow: 0 5px 20px rgba(0, 0, 0, 0.04);
+    transition: transform 0.25s ease, box-shadow 0.25s ease;
+}
+
+.service-card:hover {
+    transform: translateY(-5px);
+    box-shadow: 0 12px 30px rgba(0, 0, 0, 0.1);
+}
+
+.service-card .card-title {
+    color: #222222;
+    font-size: 1.25rem;
+}
+
+.service-card .card-text {
+    color: #777777;
+}
+
+.service-card .fs-5 {
+    color: #b08d4f;
+}
+
+/* Разделение категорий услуг */
+.services-section h3 {
+    border-left: 4px solid #c8a96b;
+    padding-left: 14px;
+    margin-bottom: 28px;
+}

@@ -1,0 +1,72 @@
+{% extends "pages/base.html" %}
+
+{% block content %}
+<div class="container py-4">
+    <h1 class="mb-4">Панель мастера</h1>
+
+    <h4 class="mb-3">
+        Мастер: {{ barber.user.email }}
+    </h4>
+
+    {% if appointments %}
+        <div class="row g-3">
+            {% for appointment in appointments %}
+                <div class="col-12">
+                    <div class="card shadow-sm">
+                        <div class="card-body">
+                            <h5 class="card-title">
+                                {{ appointment.service.name }}
+                            </h5>
+
+                            <p class="mb-1">
+                                <strong>Клиент:</strong>
+                                {{ appointment.client.email }}
+                            </p>
+
+                            <p class="mb-1">
+                                <strong>Начало:</strong>
+                                {{ appointment.start_datetime|date:"d.m.Y H:i" }}
+                            </p>
+
+                            <p class="mb-1">
+                                <strong>Окончание:</strong>
+                                {{ appointment.end_datetime|date:"H:i" }}
+                            </p>
+
+                            <p class="mb-1">
+                                <strong>Стоимость:</strong>
+                                {{ appointment.price }} BYN
+                            </p>
+
+                            <p class="mb-1">
+                                <strong>Статус:</strong>
+                                {{ appointment.get_status_display }}
+                            </p>
+
+                            {% if appointment.status == "confirmed" and appointment.end_datetime <= now %}
+                                <form method="post" action="{% url 'booking:complete' appointment.id %}" class="mt-3">
+                                    {% csrf_token %}
+                                    <button type="submit" class="btn btn-success">
+                                        Завершить запись
+                                    </button>
+                                </form>
+                            {% endif %}
+
+                            {% if appointment.comment %}
+                                <p class="mb-0">
+                                    <strong>Комментарий:</strong>
+                                    {{ appointment.comment }}
+                                </p>
+                            {% endif %}
+                        </div>
+                    </div>
+                </div>
+            {% endfor %}
+        </div>
+    {% else %}
+        <div class="alert alert-info">
+            У вас пока нет записей.
+        </div>
+    {% endif %}
+</div>
+{% endblock %}

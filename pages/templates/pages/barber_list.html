@@ -1,0 +1,78 @@
+
+{% extends "pages/base.html" %}
+
+{% block title %}
+Наши мастера — BARBER SHOP
+{% endblock %}
+
+{% block content %}
+
+<section class="bg-light py-5">
+    <div class="container text-center">
+        <h1 class="display-5 fw-bold">Наши мастера</h1>
+        <p class="lead text-muted mt-3">
+            Профессионалы своего дела, которые заботятся о вашем стиле
+        </p>
+    </div>
+</section>
+
+<section class="container py-5">
+    <div class="row g-4">
+
+        {% for barber in barbers %}
+            <div class="col-md-6 col-lg-4">
+                <div class="card h-100 shadow-sm">
+
+                    {% if barber.photo %}
+                        <img src="{{ barber.photo.url }}"
+                             class="card-img-top"
+                             alt="{{ barber }}">
+                    {% else %}
+                        <div class="bg-secondary text-white d-flex
+                                    align-items-center justify-content-center"
+                             style="height: 250px;">
+                            <span>Фотография отсутствует</span>
+                        </div>
+                    {% endif %}
+
+                    <div class="card-body">
+                        <h5 class="card-title fw-bold">
+                            {{ barber }}
+                        </h5>
+
+                        <p class="card-text text-muted">
+                            {{ barber.description|default:"Информация о мастере скоро появится." }}
+                        </p>
+
+                        <h6 class="fw-bold mt-4">Услуги мастера:</h6>
+
+                        <ul class="list-unstyled">
+                            {% for barber_service in barber.barber_services.all %}
+                                {% if barber_service.service.is_active %}
+                                    <li class="mb-2">
+                                        {{ barber_service.service.name }}
+                                        — {{ barber_service.service.price }} BYN
+                                    </li>
+                                {% endif %}
+                            {% empty %}
+                                <li class="text-muted">
+                                    Услуги пока не указаны
+                                </li>
+                            {% endfor %}
+                        </ul>
+
+                    </div>
+                </div>
+            </div>
+        {% empty %}
+            <div class="col-12 text-center">
+                <p class="text-muted">
+                    Пока нет доступных мастеров.
+                </p>
+            </div>
+        {% endfor %}
+
+    </div>
+</section>
+
+{% endblock %}

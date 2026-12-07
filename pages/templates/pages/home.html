@@ -1,0 +1,76 @@
+
+{% extends "pages/base.html" %}
+
+{% block title %}
+Главная — BARBER SHOP
+{% endblock %}
+
+{% block content %}
+
+<!-- Приветственный блок -->
+<section class="hero-section">
+    <div class="container text-center">
+        <h1 class="display-4 fw-bold">
+            Добро пожаловать в BARBER SHOP
+        </h1>
+
+        <p class="lead text-muted mt-3">
+            Современный барбершоп в Минске
+        </p>
+
+        <a href="#services" class="btn btn-dark btn-lg mt-3">
+            Наши услуги
+        </a>
+    </div>
+</section>
+
+<!-- Каталог услуг -->
+<section id="services" class="services-section container-fluid py-5">
+    <div class="container">
+    <h2 class="text-center fw-bold mb-5">
+        Наши услуги
+    </h2>
+
+    {% for category in categories %}
+        <h3 class="mb-4">{{ category.name }}</h3>
+
+        <div class="row g-4 mb-5">
+            {% for service in category.services.all %}
+                {% if service.is_active %}
+                    <div class="col-md-4">
+                        <div class="service-card h-100">
+                            <div class="card-body">
+                                <h5 class="card-title fw-bold">
+                                    {{ service.name }}
+                                </h5>
+
+                                <p class="card-text text-muted">
+                                    {{ service.description }}
+                                </p>
+
+                                <p class="mb-1">
+                                    Продолжительность:
+                                    {{ service.duration }} мин.
+                                </p>
+
+                                <p class="fs-5 fw-bold mb-0">
+                                    {{ service.price }} BYN
+                                </p>
+                            </div>
+                        </div>
+                    </div>
+                {% endif %}
+            {% empty %}
+                <p>В этой категории пока нет услуг.</p>
+            {% endfor %}
+        </div>
+    {% empty %}
+        <p class="text-center text-muted">
+            Каталог услуг пока пуст.
+        </p>
+    {% endfor %}
+    </div>
+</section>
+
+{% endblock %}
+

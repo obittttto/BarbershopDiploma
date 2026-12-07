@@ -1,0 +1,130 @@
+
+{% extends "pages/base.html" %}
+
+{% block title %}
+Личный кабинет — BARBER SHOP
+{% endblock %}
+
+{% block content %}
+
+<div class="container py-5">
+
+    <div class="mb-5">
+        <h1 class="fw-bold">Личный кабинет</h1>
+        <p class="text-muted">
+            Добро пожаловать, {{ user.email }}
+        </p>
+    </div>
+
+    <div class="card shadow-sm mb-5">
+        <div class="card-body">
+            <h4 class="fw-bold">Telegram</h4>
+
+            {% if user.telegram_chat_id %}
+                <p class="text-success mb-0">
+                    Telegram успешно привязан.
+                </p>
+            {% else %}
+                <p class="text-muted">
+                    Привяжи Telegram, чтобы получать уведомления о записях.
+                </p>
+
+                <form method="post">
+                    {% csrf_token %}
+                    <button
+                        type="submit"
+                        name="create_telegram_link"
+                        class="btn btn-primary"
+                    >
+                        Привязать Telegram
+                    </button>
+                </form>
+
+                {% if telegram_link %}
+                    <div class="mt-3">
+                        <a href="{{ telegram_link }}"
+                           target="_blank"
+                           rel="noopener noreferrer"
+                           class="btn btn-success">
+                            Открыть Telegram
+                        </a>
+
+                        <p class="text-muted mt-2 mb-0">
+                            Ссылка действительна 10 минут.
+                        </p>
+                    </div>
+                {% endif %}
+            {% endif %}
+        </div>
+    </div>
+
+    <h3 class="fw-bold mb-4">Мои записи</h3>
+
+    {% for appointment in appointments %}
+
+        <div class="card shadow-sm mb-3">
+            <div class="card-body">
+
+                <div class="row align-items-center">
+
+                    <div class="col-md-3 mb-3 mb-md-0">
+                        <h5 class="fw-bold mb-1">
+                            {{ appointment.service.name }}
+                        </h5>
+                        <span class="text-muted">
+                            {{ appointment.price }} BYN
+                        </span>
+                    </div>
+
+                    <div class="col-md-3 mb-3 mb-md-0">
+                        <strong>Мастер:</strong>
+                        <p class="mb-0">
+                            {{ appointment.barber }}
+                        </p>
+                    </div>
+
+                    <div class="col-md-3 mb-3 mb-md-0">
+                        <strong>Дата и время:</strong>
+                        <p class="mb-0">
+                            {{ appointment.start_datetime|date:"d.m.Y H:i" }}
+                        </p>
+                    </div>
+
+                    <div class="col-md-3">
+                        <strong>Статус:</strong>
+                        <p class="mb-2">
+                            {{ appointment.get_status_display }}
+                        </p>
+
+                        {% if appointment.status == "confirmed" %}
+                            <form method="post"
+                                  action="{% url 'booking:cancel' appointment.id %}">
+                                {% csrf_token %}
+                                <button type="submit"
+                                        class="btn btn-outline-danger btn-sm"
+                                        onclick="return confirm('Вы действительно хотите отменить запись?')">
+                                    Отменить запись
+                                </button>
+                            </form>
+                        {% endif %}
+                    </div>
+
+                </div>
+
+            </div>
+        </div>
+
+    {% empty %}
+
+        <div class="alert alert-light border text-center py-5">
+            <h5>У вас пока нет записей</h5>
+            <p class="text-muted mb-0">
+                Здесь будут отображаться ваши записи к мастерам.
+            </p>
+        </div>
+
+    {% endfor %}
+
+</div>
+
+{% endblock %}

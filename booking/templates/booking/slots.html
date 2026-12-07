@@ -1,0 +1,92 @@
+
+{% extends "pages/base.html" %}
+
+{% block title %}
+Выбор времени — BARBER SHOP
+{% endblock %}
+
+{% block content %}
+
+<div class="container py-5">
+
+    <div class="row justify-content-center">
+        <div class="col-lg-8">
+
+            <h1 class="fw-bold mb-2">Выберите время</h1>
+            <p class="text-muted mb-4">
+                {{ service.name }} · {{ barber }} ·
+                {{ appointment_date|date:"d.m.Y" }}
+            </p>
+
+            <div class="card shadow-sm border-0">
+                <div class="card-body p-4">
+
+                    <h5 class="fw-bold mb-3">
+                        Свободное время
+                    </h5>
+
+                    {% if slots %}
+
+                        <div class="row g-3">
+
+                            {% for slot in slots %}
+                                <div class="col-6 col-md-4 col-lg-3">
+
+                                    <form method="post"
+                                          action="{% url 'booking:confirm' %}">
+                                        {% csrf_token %}
+
+                                        <input type="hidden"
+                                               name="service"
+                                               value="{{ service.pk }}">
+
+                                        <input type="hidden"
+                                               name="barber"
+                                               value="{{ barber.pk }}">
+
+                                        <input type="hidden"
+                                               name="appointment_date"
+                                               value="{{ appointment_date|date:'Y-m-d' }}">
+
+                                        <input type="hidden"
+                                               name="start_datetime"
+                                               value="{{ slot|date:'c' }}">
+
+                                        <input type="hidden"
+                                               name="comment"
+                                               value="{{ comment }}">
+
+                                        <button type="submit"
+                                                class="btn btn-outline-dark w-100">
+                                            {{ slot|date:"H:i" }}
+                                        </button>
+
+                                    </form>
+
+                                </div>
+                            {% endfor %}
+
+                        </div>
+
+                    {% else %}
+
+                        <div class="alert alert-light border">
+                            На выбранную дату свободного времени нет.
+                        </div>
+
+                    {% endif %}
+
+                    <a href="{% url 'booking:create' %}"
+                       class="btn btn-outline-secondary mt-4">
+                        Изменить параметры
+                    </a>
+
+                </div>
+            </div>
+
+        </div>
+    </div>
+
+</div>
+
+{% endblock %}
